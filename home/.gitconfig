@@ -11,6 +11,7 @@
 	email = emiil.sosa@gmail.com
 [core]
 	mergeoptions = --no-edit
+	excludesFile = ~/.gitignore
 
 [filter "lfs"]
 	required = true

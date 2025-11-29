@@ -10,14 +10,16 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	})
 end
 
+vim.g.copilot_node_command = os.getenv("HOME") .. "/.nvm/versions/node/v22.17.1/bin/node"
+
 vim.opt.rtp:prepend(vim.env.LAZY or lazypath)
 
 require("lazy").setup({
 	spec = {
 		-- add LazyVim and import its plugins
 		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
-		{ "mason-org/mason.nvim", version = "1.11.0" },
-		{ "mason-org/mason-lspconfig.nvim", version = "1.32.0" },
+		-- { "mason-org/mason.nvim", version = "1.11.0" },
+		-- { "mason-org/mason-lspconfig.nvim", version = "1.32.0" },
 		{ import = "lazyvim.plugins.extras.test.core" },
 		{ import = "plugins" },
 	},
