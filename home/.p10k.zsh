@@ -54,7 +54,7 @@
     nvm                     # node.js version from nvm (https://github.com/nvm-sh/nvm)
     nodeenv                 # node.js environment (https://github.com/ekalinin/nodeenv)
     node_version            # node.js version
-    # go_version            # go version (https://golang.org)
+    go_version            # go version (https://golang.org)
     # rust_version          # rustc version (https://www.rust-lang.org)
     # dotnet_version        # .NET version (https://dotnet.microsoft.com)
     # php_version           # php version (https://www.php.net/)
@@ -99,6 +99,16 @@
     # wifi                  # wifi speed
     # example               # example user-defined segment (see prompt_example function below)
   )
+
+  # Always show aws segment when a profile/vault is active (incl. aws-vault exec)
+  # typeset -g POWERLEVEL9K_AWS_SHOW_ON_COMMAND='aws|awsp|terraform|cdk|pulumi'
+
+  # Colors
+  typeset -g POWERLEVEL9K_AWS_DEFAULT_FOREGROUND=208  # orange
+  typeset -g POWERLEVEL9K_AWS_DEFAULT_BACKGROUND=0
+
+  # AWS profile loud styling is configured in the AWS segment block below
+  # (POWERLEVEL9K_AWS_CLASSES + per-class BACKGROUND/FOREGROUND/CONTENT_EXPANSION).
 
   # Defines character set used by powerlevel10k. It's best to let `p10k configure` set it for you.
   typeset -g POWERLEVEL9K_MODE=ascii
@@ -1221,7 +1231,7 @@
   #[ aws: aws profile (https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html) ]#
   # Show aws only when the the command you are typing invokes one of these tools.
   # Tip: Remove the next line to always show aws.
-  typeset -g POWERLEVEL9K_AWS_SHOW_ON_COMMAND='aws|awless|terraform|pulumi'
+  # typeset -g POWERLEVEL9K_AWS_SHOW_ON_COMMAND='aws|awless|terraform|pulumi'
 
   # POWERLEVEL9K_AWS_CLASSES is an array with even number of elements. The first element
   # in each pair defines a pattern against which the current AWS profile gets matched.
@@ -1246,12 +1256,36 @@
   #   typeset -g POWERLEVEL9K_AWS_TEST_FOREGROUND=28
   #   typeset -g POWERLEVEL9K_AWS_TEST_VISUAL_IDENTIFIER_EXPANSION='⭐'
   #   typeset -g POWERLEVEL9K_AWS_TEST_CONTENT_EXPANSION='> ${P9K_CONTENT} <'
+  # Loud AWS_PROFILE styling: colored background block, bold text, "AWS:" prefix.
+  # First matching pattern wins; matched against the raw profile name.
   typeset -g POWERLEVEL9K_AWS_CLASSES=(
-      # '*prod*'  PROD    # These values are examples that are unlikely
-      # '*test*'  TEST    # to match your needs. Customize them as needed.
-      '*'       DEFAULT)
-  typeset -g POWERLEVEL9K_AWS_DEFAULT_FOREGROUND=208
-  # typeset -g POWERLEVEL9K_AWS_DEFAULT_VISUAL_IDENTIFIER_EXPANSION='⭐'
+      '*prod*'              PROD
+      '*stag*'              STAGING
+      '*qa*'                STAGING
+      '*test*'              STAGING
+      '*dev*'               DEV
+      '*sandbox*'           DEV
+      '*'                   DEFAULT)
+
+  # PROD — red background, white bold text (danger).
+  typeset -g POWERLEVEL9K_AWS_PROD_BACKGROUND=196
+  typeset -g POWERLEVEL9K_AWS_PROD_FOREGROUND=231
+  typeset -g POWERLEVEL9K_AWS_PROD_CONTENT_EXPANSION='%B AWS:${P9K_AWS_PROFILE//\%/%%} %b'
+
+  # STAGING / QA / TEST — yellow background, black bold text (caution).
+  typeset -g POWERLEVEL9K_AWS_STAGING_BACKGROUND=178
+  typeset -g POWERLEVEL9K_AWS_STAGING_FOREGROUND=016
+  typeset -g POWERLEVEL9K_AWS_STAGING_CONTENT_EXPANSION='%B AWS:${P9K_AWS_PROFILE//\%/%%} %b'
+
+  # DEV / SANDBOX — green background, black bold text (safe).
+  typeset -g POWERLEVEL9K_AWS_DEV_BACKGROUND=028
+  typeset -g POWERLEVEL9K_AWS_DEV_FOREGROUND=231
+  typeset -g POWERLEVEL9K_AWS_DEV_CONTENT_EXPANSION='%B AWS:${P9K_AWS_PROFILE//\%/%%} %b'
+
+  # DEFAULT — blue background, white bold text (anything unmatched but set).
+  typeset -g POWERLEVEL9K_AWS_DEFAULT_BACKGROUND=033
+  typeset -g POWERLEVEL9K_AWS_DEFAULT_FOREGROUND=231
+  typeset -g POWERLEVEL9K_AWS_DEFAULT_CONTENT_EXPANSION='%B AWS:${P9K_AWS_PROFILE//\%/%%} %b'
 
   #[ aws_eb_env: aws elastic beanstalk environment (https://aws.amazon.com/elasticbeanstalk/) ]#
   # AWS Elastic Beanstalk environment color.

@@ -45,8 +45,8 @@ nmap <leader>sh <Action>(SplitHorizontally)
 " Show Intentions while in insert mode
 imap <C-C> <Action>(ShowIntentionActions)
 
-nmap [e <Action>(GotoNextError)
-nmap ]e <Action>(GotoPreviousError)
+nmap ]e <Action>(GotoNextError)
+nmap [e <Action>(GotoPreviousError)
 nmap [o <Action>(PreviousOccurence)
 nmap ]o <Action>(NextOccurence)
 

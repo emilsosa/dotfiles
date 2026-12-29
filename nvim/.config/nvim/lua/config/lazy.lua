@@ -10,8 +10,6 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	})
 end
 
-vim.g.copilot_node_command = os.getenv("HOME") .. "/.nvm/versions/node/v22.17.1/bin/node"
-
 vim.opt.rtp:prepend(vim.env.LAZY or lazypath)
 
 require("lazy").setup({
@@ -22,6 +20,12 @@ require("lazy").setup({
 		-- { "mason-org/mason-lspconfig.nvim", version = "1.32.0" },
 		{ import = "lazyvim.plugins.extras.test.core" },
 		{ import = "plugins" },
+		{
+			"nvim-treesitter/nvim-treesitter",
+			commit = "4fc09bee78e91bf4ba471cdab4bf9dfa37fde51c",
+			lazy = false,
+			build = ":TSUpdate",
+		},
 	},
 	defaults = {
 		-- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
