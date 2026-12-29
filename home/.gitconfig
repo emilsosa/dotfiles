@@ -9,6 +9,7 @@
 [user]
 	name = Emil Sosa
 	email = emiil.sosa@gmail.com
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGK57VCSDH+VTkanAtsWZjA2ZMWdFF+q1DFFq1Enxt2m
 [core]
 	mergeoptions = --no-edit
 	excludesFile = ~/.gitignore
@@ -20,3 +21,17 @@
 	process = git-lfs filter-process
 [init]
 	defaultBranch = main
+	templateDir = ~/.git-template
+[gpg]
+	format = ssh
+	program = /opt/homebrew/bin/gpg
+[commit]
+	gpgsign = true
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
