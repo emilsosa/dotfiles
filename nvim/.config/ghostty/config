@@ -1,3 +1,5 @@
 theme = "Catppuccin Mocha"
 font-family = "Jetbrains Mono"
-font-size = 22
+font-size = 24
+macos-icon = chalkboard
+macos-option-as-alt = left
