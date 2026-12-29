@@ -37,3 +37,40 @@ eval "$(thefuck --alias fk)"
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+export PATH="$HOME/.local/bin:$PATH"
+
+# AsyncAPI CLI Autocomplete
+
+ASYNCAPI_AC_ZSH_SETUP_PATH=$HOME/Library/Caches/@asyncapi/cli/autocomplete/zsh_setup && test -f $ASYNCAPI_AC_ZSH_SETUP_PATH && source $ASYNCAPI_AC_ZSH_SETUP_PATH; # asyncapi autocomplete setup
+
+
+
+# Show IP addresses for all active interfaces as a table
+myips() {
+  printf "%-12s %-6s %s\n" "INTERFACE" "PROTO" "ADDRESS"
+  printf "%-12s %-6s %s\n" "------------" "------" "-------------------------"
+  for iface in $(ifconfig -l); do
+    ifconfig "$iface" 2>/dev/null | awk -v i="$iface" '
+      /status: active/ { active=1 }
+      /^[ \t]*inet / { v4[++n4]=$2 }
+      /^[ \t]*inet6 / {
+        split($2, a, "%"); addr=a[1]
+        if (addr !~ /^fe80/) v6[++n6]=addr
+      }
+      END {
+        if (active || n4 || n6) {
+          for (k=1; k<=n4; k++) printf "%-12s %-6s %s\n", i, "IPv4", v4[k]
+          for (k=1; k<=n6; k++) printf "%-12s %-6s %s\n", i, "IPv6", v6[k]
+        }
+      }'
+  done
+}
+
+# Added by Antigravity
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+
+# aws-vault
+export AWS_VAULT_BACKEND=keychain
+export AWS_VAULT_KEYCHAIN_NAME=login
+eval "$(direnv hook zsh)"
+eval "$(mise activate zsh)"
